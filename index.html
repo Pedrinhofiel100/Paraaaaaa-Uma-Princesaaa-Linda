@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Você 💖</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- PRIMEIRA TELA -->
+
+<div class="screen intro" id="intro">
+
+    <h1>Tenho algo pra te mostrar ✨</h1>
+
+    <p>
+        Fiz isso especialmente pra você 💖
+    </p>
+
+    <button onclick="abrirSurpresa()">
+        Abrir surpresa
+    </button>
+
+</div>
+
+<!-- SEGUNDA TELA -->
+
+<div class="screen surprise" id="surpresa">
+
+    <div class="card">
+
+        <h1>Para Você 🌙</h1>
+
+        <p id="mensagem"></p>
+
+        <button onclick="novaMensagem()">
+            Outra mensagem ✨
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const mensagens = [
+
+"Mesmo nos dias difíceis, você continua sendo alguém incrível 💖",
+
+"Você merece descanso, carinho e dias melhores ✨",
+
+"Seu sorriso ilumina muito mais do que você imagina 🌙",
+
+"Você é a mulher mais linda do universo 💕",
+
+"O seu brilho é esplêndido ✨",
+
+"Seu jeito consegue deixar tudo mais bonito.",
+
+"Você merece ser amada da forma mais pura possível 💖",
+
+"Até as estrelas ficariam com inveja do seu brilho 🌌",
+
+"Você é especial em um nível impossível de explicar.",
+
+"Seu sorriso é literalmente uma das coisas mais lindas que existem 😊",
+
+"Você tem uma luz que poucas pessoas possuem ✨",
+
+"Mesmo triste, você continua sendo maravilhosa.",
+
+"Você transforma qualquer lugar em algo melhor só por estar nele 💕",
+
+"Seu coração é lindo.",
+
+"Você merece o mundo inteiro 🌍",
+
+"Tem algo em você que simplesmente encanta.",
+
+"Você é mais forte do que imagina 💪",
+
+"Queria que você enxergasse o quanto é incrível.",
+
+"Você faz diferença na vida das pessoas 🌷",
+
+"Seu olhar tem algo mágico ✨",
+
+"Você merece felicidade verdadeira 💖",
+
+"Você é como uma estrela: bonita mesmo nos momentos escuros 🌙",
+
+"Seu brilho nunca vai desaparecer.",
+
+"Você é preciosa 💎",
+
+"Você é uma pessoa raríssima ✨",
+
+"Seu jeito é apaixonante.",
+
+"Você deixa o mundo mais bonito só existindo 💕",
+
+"Você merece ouvir coisas bonitas todos os dias.",
+
+"Você é arte em forma de pessoa 🎨",
+
+"Não esquece nunca do quanto você vale 💖",
+
+"Você tem o sorriso mais lindo que existe 😊",
+
+"Seu brilho consegue aquecer até os dias frios ☀️",
+
+"Você merece alguém que cuide do seu coração 💕",
+
+"Seu jeito doce é uma das coisas mais bonitas em você.",
+
+"Você ilumina tudo ao seu redor ✨",
+
+"Você é linda de um jeito impossível de explicar.",
+
+"Você merece viver momentos incríveis 🌸",
+
+"Seu olhar parece céu estrelado 🌌",
+
+"Você é uma das pessoas mais especiais desse mundo 💖",
+
+"Seu coração merece paz e felicidade.",
+
+"Você merece ser abraçada quando o mundo estiver pesado 🤍",
+
+"Seu brilho é diferente de qualquer outro ✨",
+
+"Você nasceu para ser feliz 🌷",
+
+"Você é maravilhosa exatamente do jeito que é 💕"
+
+];
+
+let index = 0;
+let textoAtual = "";
+let velocidade = 40;
+
+function abrirSurpresa(){
+
+    document.getElementById("intro").style.opacity = "0";
+
+    setTimeout(()=>{
+
+        document.getElementById("intro").style.display = "none";
+
+        document.getElementById("surpresa").style.display = "flex";
+
+        setTimeout(()=>{
+            document.getElementById("surpresa").style.opacity = "1";
+        },100);
+
+        escreverTexto(
+            mensagens[Math.floor(Math.random() * mensagens.length)]
+        );
+
+        iniciarCoracoes();
+
+    },1000);
+}
+
+function escreverTexto(texto){
+
+    textoAtual = "";
+    index = 0;
+
+    document.getElementById("mensagem").innerHTML = "";
+
+    let intervalo = setInterval(()=>{
+
+        textoAtual += texto.charAt(index);
+
+        document.getElementById("mensagem").innerHTML = textoAtual;
+
+        index++;
+
+        if(index >= texto.length){
+            clearInterval(intervalo);
+        }
+
+    },velocidade);
+}
+
+function novaMensagem(){
+
+    const aleatoria =
+    mensagens[Math.floor(Math.random() * mensagens.length)];
+
+    escreverTexto(aleatoria);
+}
+
+function iniciarCoracoes(){
+
+    setInterval(()=>{
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+        (20 + Math.random() * 30) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+
+    },300);
+}
+
+for(let i = 0; i < 100; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.animationDuration =
+    (2 + Math.random() * 3) + "s";
+
+    document.querySelector(".stars").appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
